@@ -1,5 +1,6 @@
 # secrets - never shipped
 gate.key
+gate.pub
 token.json
 *.pem
 brief.json
