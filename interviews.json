@@ -210,5 +210,75 @@
     "to": "anjali",
     "question": "Does the party name or the lorry number decide which invoice a chit belongs to?",
     "answer": "What happens at the gate, Bablu knows. Ask him."
+  },
+  {
+    "to": "bablu",
+    "question": "One line, yes or no: at night you write the chit first and the invoice comes the next morning.",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "anjali",
+    "question": "One line, yes or no: a pass without an e-way bill number above Rs 50,000 is not acceptable to you.",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "bablu",
+    "question": "One line, yes or no: there is no internet in the gate cabin and your phone does not work near the weighbridge.",
+    "answer": "I told you: Internet? Here? No sir. There is no line to the gate cabin; the office is two hundred metres away. I have my own phone, the signal comes and goes, and near the weighbridge it is dead."
+  },
+  {
+    "to": "anjali",
+    "question": "One line, yes or no: Rs 1,20,000 is the full budget, hardware included.",
+    "answer": "I told you: ₹1,20,000, all in, hardware included. That is what is sanctioned for this. Not a rupee more without Dev's signature, and he will not sign."
+  },
+  {
+    "to": "dev",
+    "question": "One line, yes or no: you want the guard to record who approved each night dispatch.",
+    "answer": "I told you: Every truck has an invoice before it leaves. Always. That is how I run this place; nothing goes out of my gate without a bill."
+  },
+  {
+    "to": "bablu",
+    "question": "Who is Montu, and when does he sit at the gate instead of you?",
+    "answer": "Montu, yes, I can tell you about him. Nights I am not here, Montu sits. Relief guard, part time, my cousin's boy. He writes the chits at night, I check them in the morning."
+  },
+  {
+    "to": "bablu",
+    "question": "Who works the gate on Sundays?",
+    "answer": "I told you: Nights I am not here, Montu sits. Relief guard, part time, my cousin's boy. He writes the chits at night, I check them in the morning."
+  },
+  {
+    "to": "bablu",
+    "question": "Does the weighbridge operator keep his own slip, or does he only tell you the weight?",
+    "answer": "Sir, you tell me what you want to know. I am here all day."
+  },
+  {
+    "to": "anjali",
+    "question": "Did the last checkpost penalty happen in West Bengal or outside it?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "anjali",
+    "question": "For a night chit, is the invoice raised next morning or at month end?",
+    "answer": "What happens at the gate, Bablu knows. Ask him."
+  },
+  {
+    "to": "anjali",
+    "question": "Which party has the most night dispatches, and why them?",
+    "answer": "What happens at the gate, Bablu knows. Ask him."
+  },
+  {
+    "to": "dev",
+    "question": "Should the guard photograph the invoice at the gate, or is typing the number enough?",
+    "answer": "What happens at the gate, Bablu sees. Ask him."
+  },
+  {
+    "to": "dev",
+    "question": "What would make you reject this system after two weeks?",
+    "answer": "Simple thing. Truck comes, pass prints, truck goes. Why is this taking so long?"
+  },
+  {
+    "to": "bablu",
+    "question": "When the invoice is made the next morning, does anyone write that invoice number on the night chit afterwards?",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
   }
 ]

@@ -93,6 +93,13 @@
       "template": "The capture screen is in Bengali first, with numerals and party names as they appear on the invoice.",
       "persona": "bablu",
       "status": "assumed"
+    },
+    {
+      "id": "R-RELIEF",
+      "label": "Relief guard's night chits are attributable",
+      "cues": ["montu", "relief guard", "cousin's boy"],
+      "template": "Night chits are written by a relief guard when Bablu is off; the pass must record which guard wrote it, and Bablu's next-morning check must be visible to accounts.",
+      "persona": "bablu"
     }
   ],
   "assumed_requirements": [

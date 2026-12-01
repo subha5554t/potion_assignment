@@ -1,7 +1,3 @@
 [
-  {"to": "anjali", "q": "What was the last checkpost penalty amount, in rupees?"},
-  {"to": "bablu", "q": "Which chits did the office question you about last month?"},
-  {"to": "bablu", "q": "At night, whose name do you write on the chit - Dev's or the dispatch boy's?"},
-  {"to": "dev", "q": "If the truck cannot leave without a bill, should the guard hold it until morning?"},
-  {"to": "anjali", "q": "Does the party name or the lorry number decide which invoice a chit belongs to?"}
+  {"to": "bablu", "q": "When the invoice is made the next morning, does anyone write that invoice number on the night chit afterwards?"}
 ]

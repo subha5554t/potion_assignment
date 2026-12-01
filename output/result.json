@@ -61,6 +61,12 @@
       "status": "assumed"
     },
     {
+      "id": "R-RELIEF",
+      "text": "Night chits are written by a relief guard when Bablu is off; the pass must record which guard wrote it, and Bablu's next-morning check must be visible to accounts.",
+      "source_persona": "bablu",
+      "status": "confirmed"
+    },
+    {
       "id": "R-PRINT",
       "text": "The guard can hand the driver a pass on paper (or a WhatsApp image where the printer is down) within 30 seconds of capture.",
       "source_persona": "assumed",

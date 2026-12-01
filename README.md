@@ -18,7 +18,7 @@ Python 3.10+. Only `jsonschema` is required (installed on demand).
 |---|---|
 | `config/gate_pass.json` | domain pack: column aliases, night window, e-way bill threshold, cue phrases, plan steps |
 | `data/register.json` | October gate register, handed over by Bablu |
-| `interviews.json` | 41 answers from Dev, Anjali and Bablu |
+| `interviews.json` | 55 logged answers from Dev, Anjali and Bablu |
 | `schema.json` | `output_schema` returned by `get_brief` |
 | `solve.py` | normalise -> compute findings -> extract requirements -> validate -> write |
 | `writeup.txt` | the half-page write-up submitted alongside the zip |
@@ -27,9 +27,11 @@ Python 3.10+. Only `jsonschema` is required (installed on demand).
 
 ## Discovery
 
-45 of 60 questions used. The last nine came back as verbatim repeats — Bablu re-told
-the night process, Anjali re-read the e-way bill rule — so I stopped. More questions
-would have added noise, not facts.
+All 60 questions used; 55 answers are in the transcript, because five calls dropped
+before the reply arrived. The first 45 built the picture. After that the answers were
+verbatim repeats — Bablu re-told the night process, Anjali re-read the e-way bill rule
+— with one real find: **Montu**, the part-time relief guard who writes the night chits
+when Bablu is off and has them checked the next morning.
 
 - **Dev (owner)** — what the gate must guarantee. Short answers, no interest in
   process or money; repeated "every truck has an invoice before it leaves" even

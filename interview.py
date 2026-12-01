@@ -64,7 +64,7 @@ async def main(pairs):
                             to, q = todo[i]
                             t0 = time.time()
                             res = await asyncio.wait_for(
-                                s.call_tool("ask", {"to": to, "question": q}), 90
+                                s.call_tool("ask", {"to": to, "question": q}), 45
                             )
                             answer, left = unwrap(result_text(res))
                             log.append({"to": to, "question": q, "answer": answer})
