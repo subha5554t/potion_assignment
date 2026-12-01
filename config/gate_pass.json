@@ -1,0 +1,159 @@
+{
+  "domain": "factory gate pass",
+  "site": {
+    "register_path": "data/register.json",
+    "interviews_path": "interviews.json",
+    "schema_path": "schema.json",
+    "timezone": "Asia/Kolkata",
+    "night_window": ["20:00", "06:00"],
+    "working_days": [1, 2, 3, 4, 5, 6],
+    "eway_bill_threshold_inr": 50000
+  },
+  "column_aliases": {
+    "sl": ["sl", "s.no", "serial", "sr"],
+    "date": ["date", "dt", "entry_date"],
+    "vehicle": ["vehicle", "lorry", "lorry_number", "truck", "truck_no"],
+    "party": ["party", "customer", "consignee", "account"],
+    "in_time": ["in_time", "in", "entry_time", "gate_in"],
+    "out_time": ["out_time", "out", "exit_time", "gate_out"],
+    "type": ["type", "pass_type", "movement_type"],
+    "invoice_no": ["invoice_no", "invoice", "inv_no", "bill_no"],
+    "chit_no": ["chit_no", "chit", "slip_no", "gate_pass_no"],
+    "guard": ["guard", "security", "gatekeeper", "staff"]
+  },
+  "topics": [
+    {
+      "id": "R-EWAY",
+      "label": "E-way bill number on the pass above threshold",
+      "cues": ["e-way", "eway", "e way", "checkpost", "check post", "penalty", "gst"],
+      "template": "A gate pass must carry the e-way bill number for any consignment above {threshold}, so a checkpost stop cannot turn into a penalty.",
+      "persona": "anjali"
+    },
+    {
+      "id": "R-INVOICE",
+      "label": "Invoice exists before dispatch",
+      "cues": ["invoice before", "before it leaves", "nothing goes out", "has an invoice", "always"],
+      "template": "No vehicle leaves the gate without an invoice recorded against that movement.",
+      "persona": "dev"
+    },
+    {
+      "id": "R-NIGHT",
+      "label": "Night movement still captured",
+      "cues": ["night", "office is shut", "after hours", "next morning", "day after", "chit"],
+      "template": "A movement must be captured and pass-numbered even when the office is closed; the invoice can follow the next morning, but the movement cannot go unrecorded.",
+      "persona": "bablu"
+    },
+    {
+      "id": "R-FIELDS",
+      "label": "Register fields",
+      "cues": ["register", "columns", "date", "lorry number", "party", "in time", "out time"],
+      "template": "Every movement records date, vehicle, party, in time, out time, pass number and the document it travelled on (invoice or chit).",
+      "persona": "bablu"
+    },
+    {
+      "id": "R-OFFLINE",
+      "label": "Works with no connectivity at the gate",
+      "cues": ["internet", "signal", "line", "connectivity", "no network"],
+      "template": "Capture must work with no internet in the gate cabin and no reliable mobile signal, storing locally and syncing when the device is back in range.",
+      "persona": "bablu"
+    },
+    {
+      "id": "R-APPROVAL",
+      "label": "Approval path for out-of-hours exits",
+      "cues": ["phones me", "approve", "approval", "dev-da", "dispatch boy", "signature"],
+      "template": "An out-of-hours exit needs a named approver recorded on the pass (owner or dispatch), captured by the guard at the gate, not reconstructed later.",
+      "persona": "bablu"
+    },
+    {
+      "id": "R-RECON",
+      "label": "Chit-to-invoice reconciliation",
+      "cues": ["reconcile", "match", "chit", "invoice gets made", "billing"],
+      "template": "Accounts can see every open chit and match it to the invoice that closes it; anything still unmatched after the next working day is surfaced.",
+      "persona": "anjali"
+    },
+    {
+      "id": "R-BUDGET",
+      "label": "Budget ceiling",
+      "cues": ["budget", "sanctioned", "rupee", "cost", "hardware"],
+      "template": "The whole system, hardware included, stays within the sanctioned budget.",
+      "persona": "anjali"
+    },
+    {
+      "id": "R-DEVICE",
+      "label": "Guard-facing device",
+      "cues": ["tablet", "phone", "printer", "device", "computer"],
+      "template": "The guard needs one-hand capture on a cheap Android device, readable in sunlight and usable by a person who writes by hand today.",
+      "persona": "bablu",
+      "status": "assumed"
+    },
+    {
+      "id": "R-LANGUAGE",
+      "label": "Language on the device",
+      "cues": ["language", "bengali", "hindi", "english", "read"],
+      "template": "The capture screen is in Bengali first, with numerals and party names as they appear on the invoice.",
+      "persona": "bablu",
+      "status": "assumed"
+    }
+  ],
+  "assumed_requirements": [
+    {
+      "id": "R-PRINT",
+      "text": "The guard can hand the driver a pass on paper (or a WhatsApp image where the printer is down) within 30 seconds of capture.",
+      "source_persona": "assumed"
+    },
+    {
+      "id": "R-AUDIT",
+      "text": "Every edit to a pass after it is issued is logged with who changed it and when, because the register is the only record today.",
+      "source_persona": "assumed"
+    }
+  ],
+  "conflict_pairs": [
+    {
+      "topic": "invoice before dispatch",
+      "universal_cues": ["always", "every truck", "nothing goes out"],
+      "exception_cues": ["night", "next morning", "day after", "chit"],
+      "detect": ["invoice"],
+      "topics": ["R-INVOICE", "R-NIGHT"],
+      "about": "Whether a vehicle can leave without an invoice",
+      "resolution_template": "Treated the owner's rule as the policy and the guard's account as the operating reality. The register shows {chit_count} of {total} October movements ({chit_pct}%) leaving on a hand chit, all logged in between {night_start} and {night_end}, and {missing_inv_on_chit} of those chits carried no invoice number at all. The tool enforces the invoice as the default and makes the chit path explicit, numbered and reviewable, instead of pretending it does not happen."
+    }
+  ],
+  "open_question_pool": [
+    {
+      "id": "Q-INVOICE-VALUES",
+      "text": "What are the invoice values per consignment? Without them the {threshold} e-way bill rule cannot be tested against real movements; Anjali holds the sales list and will not release it without Dev's word.",
+      "requires_missing": "invoice_values"
+    },
+    {
+      "id": "Q-APPROVER",
+      "text": "Who is allowed to approve an out-of-hours exit when Dev is unreachable - the dispatch boy by name, or any supervisor? Bablu currently accepts a phone call from either.",
+      "requires_missing": "approver_list"
+    },
+    {
+      "id": "Q-LANGUAGE",
+      "text": "Which language does the guard read comfortably, and does he type or only pick from a list? The register is handwritten, so this decides the whole capture screen.",
+      "requires_missing": "guard_literacy"
+    },
+    {
+      "id": "Q-WEIGHBRIDGE",
+      "text": "Is the weighbridge slip a separate record or only the register? Bablu says every chit is copied into the red register, so a weight mismatch has nowhere independent to show up.",
+      "requires_missing": "weighment"
+    },
+    {
+      "id": "Q-NEXT-SITE",
+      "text": "For the next factory: same Tally setup, same party master, same e-way bill threshold? The config assumes so, and that assumption is what makes the rollout one day instead of one quarter.",
+      "requires_missing": "next_site"
+    }
+  ],
+  "plan_steps": [
+    "Start with the register as the source of truth: parse it, normalise columns through config, and reproduce the month's movement count before adding anything new.",
+    "Put capture first. Guard-facing Android app, offline by default with a local queue, one screen: vehicle, party, document type, in/out time, photo of the invoice or chit. No login at the gate; the device is bound to the gate.",
+    "Number every pass at creation, offline, from a device-local sequence, so a night chit gets an identity the moment it exists rather than the next morning.",
+    "Add the out-of-hours path: if the office is closed, the guard records the approver's name and the phone call time, and the pass is marked provisional until accounts close it against an invoice.",
+    "Enforce the e-way bill rule above the configured threshold at pass creation; block the pass with a visible reason rather than letting a checkpost find it.",
+    "Sync opportunistically: the app pushes queued passes when it sees the office Wi-Fi or any network, and accounts sees a live list of open chits, aged by day.",
+    "Give accounts a reconciliation queue: chit -> invoice match, unmatched after one working day highlighted, duplicate invoice numbers flagged automatically.",
+    "Print on a cheap thermal printer at the gate; fall back to a signed WhatsApp image when the printer or power fails.",
+    "Pilot for two weeks at this gate with Bablu and Montu, measure chit-to-invoice lag and duplicate invoices, then template the config for the next factory."
+  ]
+}
