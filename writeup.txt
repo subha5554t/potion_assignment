@@ -1,0 +1,13 @@
+Ghosh Polymers, dispatch gate.
+
+What I decided. The gate runs two processes, not one. Daytime moves on invoices; after 20:30 it moves on Bablu's hand chits, because the office is shut and Dev still wants the truck out. I designed for the second process instead of pretending it away. Every movement gets a pass number at creation, offline, on the guard's phone. A night pass is provisional, carries the name of whoever approved the phone call, and accounts closes it against an invoice the next morning. The register made that call for me: 18 of 128 October movements were chits, all logged between 20:30 and 23:43, spread over 18 separate days. That is a routine path, not an exception.
+
+The tool behind this brief is config-driven. Column aliases, the e-way bill threshold, the night window and the plan steps live in config/gate_pass.json, so the next factory is a new config and a new register, not a rewrite.
+
+I used 45 of the 60 questions. The last nine came back as verbatim repeats, so I stopped rather than pad the count. Dev would not discuss money or process, Anjali would not release the sales list without his word, and Bablu only answers what happens at the gate.
+
+What I rejected. A cloud dashboard at the gate. There is no line to the cabin, the office is 200 m away, and signal dies at the weighbridge, so a browser form fails exactly when it is needed. I also rejected blocking a truck over a missing e-way bill. Dev says nothing leaves without a bill, and Anjali says a checkpost penalty follows a missing e-way number above Rs 50,000, but a guard cannot settle a tax question at 23:00 with no connection. The pass records the gap, flags it, and accounts fixes it before the next dispatch. Left out entirely: OCR of the red book, a weighbridge integration, a driver app, and the printer install.
+
+Where it breaks. The tool reads a JSON register, not the photograph of the book, so the first step on a real site is still transcription. The contradiction check catches "always" against "at night", not two people using the same words with different meanings. Anjali never released invoice values, so the Rs 50,000 rule is enforced at capture and never audited against real consignments. And 17 of 18 chits have no invoice link; no software fixes that until someone owns the morning reconciliation. I would not call the register clean either: all 128 rows have different lorry numbers, which is not believable.
+
+The model call. One call, used only to turn terse plan notes into readable prose. Every digit is compared with the draft and the line is rejected if a number moves. No API key was configured, so it ran through a local CLI session, and the shipped result.json is the deterministic path so it reproduces anywhere.

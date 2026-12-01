@@ -18,11 +18,29 @@ Python 3.10+. Only `jsonschema` is required (installed on demand).
 |---|---|
 | `config/gate_pass.json` | domain pack: column aliases, night window, e-way bill threshold, cue phrases, plan steps |
 | `data/register.json` | October gate register, handed over by Bablu |
-| `interviews.json` | 32 answers from Dev, Anjali and Bablu |
+| `interviews.json` | 41 answers from Dev, Anjali and Bablu |
 | `schema.json` | `output_schema` returned by `get_brief` |
 | `solve.py` | normalise -> compute findings -> extract requirements -> validate -> write |
+| `writeup.txt` | the half-page write-up submitted alongside the zip |
 | `fetch_data.py` | MCP fixture fetcher (`python fetch_data.py register`) |
 | `interview.py` | MCP interview harness (`python interview.py` with `questions.json`) |
+
+## Discovery
+
+45 of 60 questions used. The last nine came back as verbatim repeats — Bablu re-told
+the night process, Anjali re-read the e-way bill rule — so I stopped. More questions
+would have added noise, not facts.
+
+- **Dev (owner)** — what the gate must guarantee. Short answers, no interest in
+  process or money; repeated "every truck has an invoice before it leaves" even
+  when the register says otherwise.
+- **Anjali (accounts)** — money. Sanctioned budget of ₹1,20,000 all-in including
+  hardware, the e-way bill rule above ₹50,000, and the checkpost penalty behind it.
+  She would not release the sales list without Dev's word.
+- **Bablu (guard)** — the actual process. The red register, the night chits, no
+  internet in the cabin, signal dead at the weighbridge, the office 200 m away.
+
+The register was handed over by Bablu under the key `register`.
 
 ## Design
 
@@ -36,17 +54,15 @@ and a new register; the aliases absorb different column names.
 
 ## The model call
 
-`solve.py:llm_polish()` is the one step where a language model is the right tool:
-turning terse analyst notes into readable plan and open-question prose. It speaks
-any OpenAI-compatible endpoint via `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, or
-the OpenCode CLI via `LLM_CLI=opencode`.
+The model is used for prose, never for numbers. `solve.py:llm_polish()` rewrites the
+plan and open-question lines; every returned line is compared against the draft and
+rejected if a single digit token moves. Backends: any OpenAI-compatible endpoint
+(`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`) or a local CLI (`LLM_CLI=opencode`).
 
-The shipped `output/result.json` is the deterministic run of `./run.sh`, so it
-reproduces exactly. The model path was exercised separately on this machine with
-`LLM_CLI=opencode` (`deepseek-v4.1-flash-free`); it rewrote all 14 plan and
-open-question lines, and every line was checked against the original: if a single
-digit token changes, that line is rejected and the deterministic draft is kept.
-Without a model, `run.sh` still produces the same facts and the same schema.
+The shipped `output/result.json` is the deterministic `./run.sh` run, so it reproduces
+exactly. The model path was exercised separately on this machine: it rewrote all 14
+lines and all 14 were accepted. No API key was configured here, so the shipped file
+does not depend on one.
 
 ## Known breaks
 

@@ -10,6 +10,7 @@ INCLUDE = [
     ".gitignore",
     "README.md",
     "run.sh",
+    "writeup.txt",
     "solve.py",
     "auth.py",
     "interview.py",

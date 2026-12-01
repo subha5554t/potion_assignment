@@ -190,5 +190,25 @@
     "to": "dev",
     "question": "If the guard stops a night truck because the e-way bill is missing, is that acceptable to you, or must the truck go?",
     "answer": "I told you: Every truck has an invoice before it leaves. Always. That is how I run this place; nothing goes out of my gate without a bill."
+  },
+  {
+    "to": "anjali",
+    "question": "What was the last checkpost penalty amount, in rupees?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "bablu",
+    "question": "Which chits did the office question you about last month?",
+    "answer": "I told you: Every chit I write in the register too, the red one: date, lorry number, party, in time, out time, chit number. Invoice trucks also go in it. You want last month's? Take it, it is called register; just bring it back by evening."
+  },
+  {
+    "to": "bablu",
+    "question": "At night, whose name do you write on the chit - Dev's or the dispatch boy's?",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "anjali",
+    "question": "Does the party name or the lorry number decide which invoice a chit belongs to?",
+    "answer": "What happens at the gate, Bablu knows. Ask him."
   }
 ]
