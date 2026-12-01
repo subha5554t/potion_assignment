@@ -1,0 +1,15 @@
+# secrets - never shipped
+gate.key
+token.json
+*.pem
+brief.json
+
+# tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.zip
+*.tmp
+
+# note: output/ is deliberately NOT ignored

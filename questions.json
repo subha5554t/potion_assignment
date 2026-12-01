@@ -1,0 +1,8 @@
+[
+  {"to": "bablu", "q": "When a chit truck leaves at night, does the driver sign the chit, or does he just drive off?"},
+  {"to": "bablu", "q": "Has a chit ever gone missing, or a truck left with no entry at all? What happened?"},
+  {"to": "bablu", "q": "Which language do you read comfortably - Bengali, Hindi or English? Do you type, or only write by hand?"},
+  {"to": "anjali", "q": "When you match a night chit to an invoice, what do you compare - party, vehicle, date, amount? Which one tells you it is the right invoice?"},
+  {"to": "anjali", "q": "If a chit's invoice is raised in the next month, what happens to the GST return for this month?"},
+  {"to": "dev", "q": "If the guard stops a night truck because the e-way bill is missing, is that acceptable to you, or must the truck go?"}
+]
