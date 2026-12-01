@@ -22,10 +22,17 @@ async def main():
             async with ClientSession(read, write) as s:
                 await s.initialize()
                 res = await s.call_tool("submit", {"writeup": WRITEUP})
-                print("\n".join(getattr(c, "text", "") or "" for c in (res.content or [])))
+                submitted = "\n".join(getattr(c, "text", "") or "" for c in (res.content or []))
+                print(submitted)
                 res = await s.call_tool("status", {})
+                status = "\n".join(getattr(c, "text", "") or "" for c in (res.content or []))
                 print("\n--- status ---")
-                print("\n".join(getattr(c, "text", "") or "" for c in (res.content or [])))
+                print(status)
+                (ROOT / "receipt.json").write_text(
+                    json.dumps({"submit": submitted, "status": status}, indent=2, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                print("\n[receipt] receipt.json")
 
 
 if __name__ == "__main__":

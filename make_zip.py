@@ -11,19 +11,23 @@ INCLUDE = [
     "README.md",
     "run.sh",
     "writeup.txt",
+    "requirements.txt",
     "solve.py",
     "auth.py",
     "interview.py",
     "fetch_data.py",
+    "status.py",
+    "submit.py",
     "questions.json",
     "interviews.json",
     "schema.json",
+    "brief.json",
     "config",
     "data",
     "output",
 ]
 SKIP_PARTS = {".venv", "venv", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache"}
-SKIP_NAMES = {"gate.key", "gate.pub", "token.json", "brief.json", "submission.zip", "make_zip.py"}
+SKIP_NAMES = {"gate.key", "gate.pub", "token.json", "submission.zip", "make_zip.py"}
 
 
 def wanted(p: Path) -> bool:

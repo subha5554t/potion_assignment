@@ -22,6 +22,7 @@ Python 3.10+. Only `jsonschema` is required (installed on demand).
 | `schema.json` | `output_schema` returned by `get_brief` |
 | `solve.py` | normalise -> compute findings -> extract requirements -> validate -> write |
 | `writeup.txt` | the half-page write-up submitted alongside the zip |
+| `requirements.txt` | runtime deps: `jsonschema` for the tool, `mcp` for the interview and submit scripts |
 | `fetch_data.py` | MCP fixture fetcher (`python fetch_data.py register`) |
 | `interview.py` | MCP interview harness (`python interview.py` with `questions.json`) |
 
