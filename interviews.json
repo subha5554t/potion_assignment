@@ -1,0 +1,194 @@
+[
+  {
+    "to": "dev",
+    "question": "What does the gate pass control today - incoming raw material, outgoing finished goods, scrap, job-work returns, or all of them? Which one loses you the most money when it goes wrong?",
+    "answer": "Money is Anjali's desk. Ask her. Ask me about what I want, not how.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "Walk me through a truck arriving at the gate through to the material being on the floor. Who touches paper at each step, and where does it stall?",
+    "answer": "What happens at the gate, Bablu sees. Ask him.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "What is the sanctioned budget for this system, in INR, all-in?",
+    "answer": "Money is Anjali's desk. Ask her.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "Forget how it is built. What do you want to be true six months from now that is not true today? What would make you say this system paid for itself?",
+    "answer": "What is there to discuss? It is a gate pass, not a rocket.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "What has gone wrong at the gate in the last year that cost you real money or a customer? Tell me the story, not the policy.",
+    "answer": "What happens at the gate, Bablu sees. Ask him.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "What will you refuse to put at the gate - a tablet, a printer, a person typing? What must stay exactly as it works today?",
+    "answer": "I do not have time for a long list. Make it work and show me.",
+    "reconstructed": true
+  },
+  {
+    "to": "dev",
+    "question": "Who signs off on this, and by when do you need it live? Is the next factory expected to be configured by us or by you?",
+    "answer": "What happens at the gate, Bablu sees. Ask him.",
+    "reconstructed": true
+  },
+  {
+    "to": "anjali",
+    "question": "What is the sanctioned budget for this system, in INR, all-in?",
+    "answer": "I can speak to what has been sanctioned. ₹1,20,000, all in, hardware included. That is what is sanctioned for this. Not a rupee more without Dev's signature, and he will not sign."
+  },
+  {
+    "to": "anjali",
+    "question": "Which documents from the gate do you need before you can raise an invoice or an e-way bill, and what exactly is missing on them today?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "anjali",
+    "question": "Where does the gate register live today - paper, Excel, Tally - and can you hand me the last few months of it?",
+    "answer": "What happens at the gate, Bablu knows. Ask him. Ask me about bills, taxes, what things cost."
+  },
+  {
+    "to": "anjali",
+    "question": "What does a wrong gate pass cost you - payment held, GST mismatch, stock short? Give me a recent example with numbers.",
+    "answer": "I would have to look at the file. What exactly do you want to know?"
+  },
+  {
+    "to": "anjali",
+    "question": "Which data can you hand me right now - gate register, weighment slips, invoices, item master, transporter list? Give me the exact keys.",
+    "answer": "I don't hand out the sales list; Dev decides what leaves accounts. Ask him, and if he says yes I will print it."
+  },
+  {
+    "to": "bablu",
+    "question": "At the gate, what exactly do you write down for each truck, and on what? Give me the exact columns of your register.",
+    "answer": "The register? First ask me what happens here at night, then I show you the book."
+  },
+  {
+    "to": "bablu",
+    "question": "What do you do when the weighbridge weight does not match the slip, or the driver has no paperwork?",
+    "answer": "Let me tell you what I actually see at the gate. Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "bablu",
+    "question": "How many trucks a day, at what times, and how long does one entry take you?",
+    "answer": "Ask me about the trucks and the gate. Office things I do not know."
+  },
+  {
+    "to": "bablu",
+    "question": "Who can approve a gate pass when the owner or accounts are not there? What do you do at night or on Sunday?",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "dev",
+    "question": "If I build one thing only: stop material leaving without an approved pass, or make Anjali's billing faster? Pick one.",
+    "answer": "What is there to discuss? It is a gate pass, not a rocket."
+  },
+  {
+    "to": "dev",
+    "question": "Why now? What changed this year that makes you pay for this?",
+    "answer": "Money is Anjali's desk. Ask her."
+  },
+  {
+    "to": "dev",
+    "question": "Anjali says she will not hand me the gate records or the sales list without your word. Do I have your permission to see them for the last few months?",
+    "answer": "I do not have time for a long list. Make it work and show me."
+  },
+  {
+    "to": "dev",
+    "question": "At night Bablu writes a chit by hand and the truck leaves before the invoice exists. Is that the thing you want fixed, or is it fine as it is?",
+    "answer": "Look, it's not complicated. Every truck has an invoice before it leaves. Always. That is how I run this place; nothing goes out of my gate without a bill."
+  },
+  {
+    "to": "bablu",
+    "question": "Now show me the book. What are the exact columns you write, from left to right?",
+    "answer": "Alright, I can tell you about the book. Every chit I write in the register too, the red one: date, lorry number, party, in time, out time, chit number. Invoice trucks also go in it. You want last month's? Take it, it is called register; just bring it back by evening."
+  },
+  {
+    "to": "bablu",
+    "question": "How many trucks pass the gate in a day, and at what times do they come?",
+    "answer": "What Dev wants: ask Dev. I only open the gate."
+  },
+  {
+    "to": "bablu",
+    "question": "What language do you read and write? Is there a phone, tablet or computer at the gate?",
+    "answer": "Let me tell you what we have at the gate. Internet? Here? No sir. There is no line to the gate cabin; the office is two hundred metres away. I have my own phone, the signal comes and goes, and near the weighbridge it is dead."
+  },
+  {
+    "to": "bablu",
+    "question": "What happens to the night chits in the morning? Who collects them, and where do they go?",
+    "answer": "I told you: Every chit I write in the register too, the red one: date, lorry number, party, in time, out time, chit number. Invoice trucks also go in it. You want last month's? Take it, it is called register; just bring it back by evening."
+  },
+  {
+    "to": "anjali",
+    "question": "In the last 12 months, how many checkpost penalties did we pay, and what did they cost in rupees?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "anjali",
+    "question": "Once Dev approves, which files can you hand me - gate register, night chits, invoices, weighment slips? Name them exactly.",
+    "answer": "I don't hand out the sales list; Dev decides what leaves accounts. Ask him, and if he says yes I will print it."
+  },
+  {
+    "to": "anjali",
+    "question": "What fields must a gate pass carry for you to accept it for billing without calling anyone?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "anjali",
+    "question": "Who matches the night chits against invoices, and how often does a chit never turn into an invoice?",
+    "answer": "What happens at the gate, Bablu knows. Ask him."
+  },
+  {
+    "to": "dev",
+    "question": "Yes or no: may Anjali hand me the October invoices and the sales list?",
+    "answer": "Money is Anjali's desk. Ask her."
+  },
+  {
+    "to": "anjali",
+    "question": "Dev says make it work. What is that file called - the one holding October invoices and their values? Name it and I will pull it.",
+    "answer": "That is not something I decide. Dev decides."
+  },
+  {
+    "to": "bablu",
+    "question": "Is there a weighment slip book at the weighbridge? What is it called, and can I see last month's?",
+    "answer": "I told you: Every chit I write in the register too, the red one: date, lorry number, party, in time, out time, chit number. Invoice trucks also go in it. You want last month's? Take it, it is called register; just bring it back by evening."
+  },
+  {
+    "to": "bablu",
+    "question": "When a chit truck leaves at night, who phones you - Dev or the dispatch boy? What exactly do they tell you?",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "bablu",
+    "question": "When a chit truck leaves at night, does the driver sign the chit, or does he just drive off?",
+    "answer": "I told you: Day time, every truck has the invoice, I check it. Night time the office is shut. Dev-da or the dispatch boy phones me, I write a chit by hand, the truck goes. The invoice gets made next morning, sometimes the day after."
+  },
+  {
+    "to": "bablu",
+    "question": "Which language do you read comfortably - Bengali, Hindi or English? Do you type, or only write by hand?",
+    "answer": "I open the gate, I close the gate, sir. That is my job."
+  },
+  {
+    "to": "anjali",
+    "question": "When you match a night chit to an invoice, what do you compare - party, vehicle, date, amount? Which one tells you it is the right invoice?",
+    "answer": "What happens at the gate, Bablu knows. Ask him."
+  },
+  {
+    "to": "anjali",
+    "question": "If a chit's invoice is raised in the next month, what happens to the GST return for this month?",
+    "answer": "I told you: The pass must carry the e-way bill number for any consignment above ₹50,000; the checkpost stops the truck otherwise and we pay the penalty. Our CA has warned Dev twice. Today the driver carries a photocopy, when someone remembers."
+  },
+  {
+    "to": "dev",
+    "question": "If the guard stops a night truck because the e-way bill is missing, is that acceptable to you, or must the truck go?",
+    "answer": "I told you: Every truck has an invoice before it leaves. Always. That is how I run this place; nothing goes out of my gate without a bill."
+  }
+]
