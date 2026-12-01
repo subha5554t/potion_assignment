@@ -1,0 +1,128 @@
+{
+  "requirements": [
+    {
+      "id": "R-EWAY",
+      "text": "A gate pass must carry the e-way bill number for any consignment above ₹50,000, so a checkpost stop cannot turn into a penalty.",
+      "source_persona": "anjali",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-INVOICE",
+      "text": "No vehicle leaves the gate without an invoice recorded against that movement.",
+      "source_persona": "dev",
+      "status": "conflicting"
+    },
+    {
+      "id": "R-NIGHT",
+      "text": "A movement must be captured and pass-numbered even when the office is closed; the invoice can follow the next morning, but the movement cannot go unrecorded.",
+      "source_persona": "bablu",
+      "status": "conflicting"
+    },
+    {
+      "id": "R-FIELDS",
+      "text": "Every movement records date, vehicle, party, in time, out time, pass number and the document it travelled on (invoice or chit).",
+      "source_persona": "bablu",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-OFFLINE",
+      "text": "Capture must work with no internet in the gate cabin and no reliable mobile signal, storing locally and syncing when the device is back in range.",
+      "source_persona": "bablu",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-APPROVAL",
+      "text": "An out-of-hours exit needs a named approver recorded on the pass (owner or dispatch), captured by the guard at the gate, not reconstructed later.",
+      "source_persona": "bablu",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-RECON",
+      "text": "Accounts can see every open chit and match it to the invoice that closes it; anything still unmatched after the next working day is surfaced.",
+      "source_persona": "bablu",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-BUDGET",
+      "text": "The whole system, hardware included, stays within the sanctioned budget.",
+      "source_persona": "anjali",
+      "status": "confirmed"
+    },
+    {
+      "id": "R-DEVICE",
+      "text": "The guard needs one-hand capture on a cheap Android device, readable in sunlight and usable by a person who writes by hand today.",
+      "source_persona": "assumed",
+      "status": "assumed"
+    },
+    {
+      "id": "R-LANGUAGE",
+      "text": "The capture screen is in Bengali first, with numerals and party names as they appear on the invoice.",
+      "source_persona": "assumed",
+      "status": "assumed"
+    },
+    {
+      "id": "R-PRINT",
+      "text": "The guard can hand the driver a pass on paper (or a WhatsApp image where the printer is down) within 30 seconds of capture.",
+      "source_persona": "assumed",
+      "status": "assumed"
+    },
+    {
+      "id": "R-AUDIT",
+      "text": "Every edit to a pass after it is issued is logged with who changed it and when, because the register is the only record today.",
+      "source_persona": "assumed",
+      "status": "assumed"
+    }
+  ],
+  "conflicts": [
+    {
+      "between": [
+        "dev",
+        "bablu"
+      ],
+      "about": "Whether a vehicle can leave without an invoice",
+      "resolution": "Treated the owner's rule as the policy and the guard's account as the operating reality. The register shows 18 of 128 October movements (14.1%) leaving on a hand chit, all logged in between 20:30 and 23:43, and 17 of those chits carried no invoice number at all. The tool enforces the invoice as the default and makes the chit path explicit, numbered and reviewable, instead of pretending it does not happen."
+    }
+  ],
+  "constraints": [
+    "The gate cabin has no internet line and mobile signal is unreliable; the office is 200 m away.",
+    "Budget is ₹1,20,000 all-in, hardware included, and nothing more is signed without the owner.",
+    "E-way bill is mandatory above ₹50,000; a missing number means a checkpost penalty.",
+    "The red register is the only record of movement; there is no separate weighment or dispatch system to reconcile against.",
+    "18 invoice-less night exits in a single month show the out-of-hours path is routine, not an exception."
+  ],
+  "budget_inr": 120000,
+  "register_findings": [
+    "128 movements were written into the red register between 2026-10-01 and 2026-10-31, on 28 days that saw at least one truck, about 4.6 movements a day.",
+    "18 of those movements (14.1%) are hand chits rather than invoices, and every one of them entered between 20:30 and 23:43. The daytime gate runs on invoices; the night gate runs on a separate process with a separate numbering series.",
+    "17 of the 18 chits carry no invoice number at all, so the only evidence that the material left is Bablu's handwriting. The invoice is raised afterwards, sometimes the next day.",
+    "18 separate days in the month had at least one invoice-less exit, so this is a routine path, not an emergency exception.",
+    "Invoice numbers run 2262-2371 with no gap across 110 invoices. The numbering itself is clean, so the open chits are not hiding behind a missing invoice number - 17 of them were simply never written against a bill.",
+    "Invoice GP/26-27/2302 is attached to two different movements: Dutta Enterprises on 2026-10-12 (invoice) and Roy Brothers on 2026-10-13 (chit). One invoice cannot belong to two parties on two dates, so one of those rows is wrong - and nothing in the register flags it.",
+    "Chit numbers run C-47-C-64 with no gap. The paper is not going missing; what is missing is the link from 17 of those chits to an invoice.",
+    "Only 1 of 18 chits has an invoice number written back against it - 5.6% closure on the night process.",
+    "3 rows record the exit as exactly 23:59. That is the book closing, not a truck leaving; the real exit time is unknown, so the register cannot support a dwell-time or theft investigation as it stands.",
+    "Median time between in and out is 44 minutes across the month. That is the whole visit, loading included; the guard's own handling time is never recorded separately.",
+    "3 movements fall on a Sunday (2026-10-04), so the gate is not a six-day operation. Any maintenance window or weekly report that assumes Mon-Sat will miss them.",
+    "The chit traffic is concentrated: 6 parties account for all 18 chits, and Sunrise Agencies (5) and Mitra & Sons (5) alone are 56% of it. These are repeat customers, not walk-ins.",
+    "Every one of the 128 rows carries a different vehicle number. A month with no repeat lorry is implausible for a factory gate and suggests the register was cleaned when copied, so vehicle-level checks need the original book photographed.",
+    "Guards: Bablu 116, Montu 12. Bablu writes almost every entry, so the system cannot assume more than one trained user per shift."
+  ],
+  "plan": [
+    "Treat the register as the source of truth: parse it, normalise the columns through config, and reproduce the month's movement count before adding anything new.",
+    "Capture first. Android app for the guard, offline by default with a local queue, one screen: vehicle, party, document type, in/out time, photo of the invoice or chit. No login at the gate; the device is bound to the gate.",
+    "Number every pass at creation, offline, from a device-local sequence, so a night chit has an identity the moment it is created and not the next morning.",
+    "Add the out-of-hours path: if the office is closed, the guard records the approver's name and the time of the phone call, and the pass stays provisional until accounts close it against an invoice.",
+    "Enforce the e-way bill rule at pass creation, above the configured threshold. Block the pass with a visible reason instead of letting a checkpost find it.",
+    "Sync when a network is there: the app pushes queued passes when it sees the office Wi-Fi or any network, and accounts sees a live list of open chits, aged by day.",
+    "Give accounts a reconciliation queue: chit to invoice match, unmatched after one working day highlighted, duplicate invoice numbers flagged automatically.",
+    "Print at the gate on a cheap thermal printer; if the printer or power fails, fall back to a signed WhatsApp image.",
+    "Pilot two weeks at this gate with Bablu and Montu, measure chit-to-invoice lag and duplicate invoices, then template the config for the next factory."
+  ],
+  "open_questions": [
+    "What are the invoice values per consignment? The ₹50,000 e-way bill rule cannot be tested against real movements without them; Anjali holds the sales list and will not release it without Dev's word.",
+    "Who can approve an out-of-hours exit when Dev is unreachable: the dispatch boy, by name, or any supervisor? Bablu currently accepts a phone call from either.",
+    "Which language does the guard read comfortably, and does he type or only pick from a list? The register is handwritten, so this decides the whole capture screen.",
+    "Is the weighbridge slip a separate record or only the register? Bablu says every chit is copied into the red register, so a weight mismatch has nowhere independent to show up.",
+    "For the next factory: same Tally setup, same party master, same e-way bill threshold? The config assumes so, and that assumption is what makes the rollout one day instead of one quarter."
+  ]
+}
