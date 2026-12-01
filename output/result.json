@@ -108,19 +108,19 @@
     "Guards: Bablu 116, Montu 12. Bablu writes almost every entry, so the system cannot assume more than one trained user per shift."
   ],
   "plan": [
-    "Start with the register and treat it as the source of truth. Parse it, normalise the columns through config, and reproduce the month's movement count before adding anything new.",
-    "Capture comes first. Android app for the guard, offline by default with a local queue, one screen: vehicle, party, document type, in/out time, photo of the invoice or chit. No login at the gate; the device is bound to the gate.",
-    "Number every pass at creation, offline, from a device-local sequence, so a night chit has an identity the moment it exists instead of the next morning.",
-    "Add the out-of-hours path. If the office is closed, the guard records the approver's name and the phone call time, and the pass stays provisional until accounts close it against an invoice.",
-    "Enforce the e-way bill rule at pass creation when the value is above the configured threshold. Block the pass with a visible reason instead of letting a checkpost find it.",
-    "Sync when there is a network. The app pushes queued passes when it sees the office Wi-Fi or any network, and accounts sees a live list of open chits, aged by day.",
-    "Give accounts a reconciliation queue: chit to invoice match, anything unmatched after one working day highlighted, duplicate invoice numbers flagged automatically.",
-    "Print at the gate on a cheap thermal printer; when the printer or power fails, fall back to a signed WhatsApp image.",
-    "Pilot two weeks at this gate with Bablu and Montu. Measure chit-to-invoice lag and duplicate invoices, then template the config for the next factory."
+    "Start with the register as the source of truth: parse it, normalise columns through config, and reproduce the month's movement count before adding anything new.",
+    "Put capture first. Guard-facing Android app, offline by default with a local queue, one screen: vehicle, party, document type, in/out time, photo of the invoice or chit. No login at the gate; the device is bound to the gate.",
+    "Number every pass at creation, offline, from a device-local sequence, so a night chit gets an identity the moment it exists rather than the next morning.",
+    "Add the out-of-hours path: if the office is closed, the guard records the approver's name and the phone call time, and the pass is marked provisional until accounts close it against an invoice.",
+    "Enforce the e-way bill rule above the configured threshold at pass creation; block the pass with a visible reason rather than letting a checkpost find it.",
+    "Sync opportunistically: the app pushes queued passes when it sees the office Wi-Fi or any network, and accounts sees a live list of open chits, aged by day.",
+    "Give accounts a reconciliation queue: chit -> invoice match, unmatched after one working day highlighted, duplicate invoice numbers flagged automatically.",
+    "Print on a cheap thermal printer at the gate; fall back to a signed WhatsApp image when the printer or power fails.",
+    "Pilot for two weeks at this gate with Bablu and Montu, measure chit-to-invoice lag and duplicate invoices, then template the config for the next factory."
   ],
   "open_questions": [
-    "What are the invoice values per consignment? Without them the ₹50,000 e-way bill rule cannot be tested against real movements. Anjali holds the sales list and will not release it without Dev's word.",
-    "Who can approve an out-of-hours exit when Dev is unreachable: the dispatch boy by name, or any supervisor? Bablu currently accepts a phone call from either.",
+    "What are the invoice values per consignment? Without them the ₹50,000 e-way bill rule cannot be tested against real movements; Anjali holds the sales list and will not release it without Dev's word.",
+    "Who is allowed to approve an out-of-hours exit when Dev is unreachable - the dispatch boy by name, or any supervisor? Bablu currently accepts a phone call from either.",
     "Which language does the guard read comfortably, and does he type or only pick from a list? The register is handwritten, so this decides the whole capture screen.",
     "Is the weighbridge slip a separate record or only the register? Bablu says every chit is copied into the red register, so a weight mismatch has nowhere independent to show up.",
     "For the next factory: same Tally setup, same party master, same e-way bill threshold? The config assumes so, and that assumption is what makes the rollout one day instead of one quarter."

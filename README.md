@@ -41,11 +41,12 @@ turning terse analyst notes into readable plan and open-question prose. It speak
 any OpenAI-compatible endpoint via `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, or
 the OpenCode CLI via `LLM_CLI=opencode`.
 
-The shipped `output/result.json` was produced with the CLI backend
-(`opencode/deepseek-v4.1-flash-free`). Every rewritten line is checked against the
-original: if a single digit token changes, that line is rejected and the
-deterministic draft is kept. Without a model, `run.sh` still produces the same facts
-and the same schema, with the deterministic prose.
+The shipped `output/result.json` is the deterministic run of `./run.sh`, so it
+reproduces exactly. The model path was exercised separately on this machine with
+`LLM_CLI=opencode` (`deepseek-v4.1-flash-free`); it rewrote all 14 plan and
+open-question lines, and every line was checked against the original: if a single
+digit token changes, that line is rejected and the deterministic draft is kept.
+Without a model, `run.sh` still produces the same facts and the same schema.
 
 ## Known breaks
 
